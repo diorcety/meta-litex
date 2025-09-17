@@ -1,0 +1,16 @@
+diff --color -urN a/drivers/i2c/busses/i2c-litex.c b/drivers/i2c/busses/i2c-litex.c
+--- a/drivers/i2c/busses/i2c-litex.c	2025-08-22 19:50:38.237274851 +0200
++++ b/drivers/i2c/busses/i2c-litex.c	2025-08-22 20:15:15.136456746 +0200
+@@ -154,3 +154,4 @@
+ 
+ MODULE_DESCRIPTION("LiteX bitbang I2C Bus driver");
+ MODULE_AUTHOR("Antmicro <www.antmicro.com>");
++MODULE_LICENSE("GPL v2");
+diff --color -urN a/drivers/mtd/spi-nor/litex-spiflash.c b/drivers/mtd/spi-nor/litex-spiflash.c
+--- a/drivers/mtd/spi-nor/litex-spiflash.c	2025-08-22 19:50:39.457331756 +0200
++++ b/drivers/mtd/spi-nor/litex-spiflash.c	2025-08-22 20:15:30.897328459 +0200
+@@ -400,3 +400,4 @@
+ 
+ MODULE_DESCRIPTION("LiteX SPI Flash driver");
+ MODULE_AUTHOR("Antmicro <www.antmicro.com>");
++MODULE_LICENSE("GPL v2");

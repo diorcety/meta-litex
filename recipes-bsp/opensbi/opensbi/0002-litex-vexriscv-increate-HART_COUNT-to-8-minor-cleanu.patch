@@ -1,0 +1,46 @@
+From 166e11833d95f99cd054169bae4809c53ef58319 Mon Sep 17 00:00:00 2001
+From: Florent Kermarrec <florent@enjoy-digital.fr>
+Date: Wed, 16 Dec 2020 11:54:41 +0100
+Subject: [PATCH 2/4] litex/vexriscv: increate HART_COUNT to 8, minor cleanup.
+Upstream-Status: Inappropriate [litex specific]
+
+---
+ platform/litex/vexriscv/platform.c | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/platform/litex/vexriscv/platform.c b/platform/litex/vexriscv/platform.c
+index 0fe0170..2c3a297 100644
+--- a/platform/litex/vexriscv/platform.c
++++ b/platform/litex/vexriscv/platform.c
+@@ -18,15 +18,10 @@
+ 
+ /* clang-format off */
+ 
+-#define VEX_HART_COUNT			4
+-#define VEX_PLATFORM_FEATURES  \
+-	(SBI_PLATFORM_HAS_TIMER_VALUE | SBI_PLATFORM_HAS_MFAULTS_DELEGATION)
+-
+-#define VEX_CLINT_ADDR 0xF0010000
+-
+-#define VEX_HART_STACK_SIZE		8192
+-
+-
++#define VEX_HART_COUNT         8
++#define VEX_PLATFORM_FEATURES  (SBI_PLATFORM_HAS_TIMER_VALUE | SBI_PLATFORM_HAS_MFAULTS_DELEGATION)
++#define VEX_CLINT_ADDR         0xF0010000
++#define VEX_HART_STACK_SIZE	   8192
+ 
+ /* clang-format on */
+ 
+@@ -125,7 +120,7 @@ const struct sbi_platform_operations platform_ops = {
+ const struct sbi_platform platform = {
+ 	.opensbi_version	= OPENSBI_VERSION,
+ 	.platform_version	= SBI_PLATFORM_VERSION(0x0, 0x01),
+-	.name			    = "LiteX/VexRiscv SMP",
++	.name			    = "LiteX / VexRiscv-SMP",
+ 	.features		    = VEX_PLATFORM_FEATURES,
+ 	.hart_count		    = VEX_HART_COUNT,
+ 	.hart_stack_size	= VEX_HART_STACK_SIZE,
+-- 
+2.39.5
+
